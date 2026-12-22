@@ -497,8 +497,8 @@ function loadVO(){VOB=AC.createGain();VOB.gain.value=1.15;VOB.connect(MST);const
  ids.sort((a,b)=>(/^(intro|ch1_start)/.test(b)?1:0)-(/^(intro|ch1_start)/.test(a)?1:0));
  const PK={},pk=g=>PK[g]||(PK[g]=fetch('vop/'+g+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()));
  for(const id of ids){const ix=VOIDX[id];if(!ix){VOP[id]=null;continue}VOP[id]=pk(ix[0]).then(b=>new Promise((ok,er)=>AC.decodeAudioData(b.slice(ix[1],ix[1]+ix[2]),ok,er))).then(buf=>{VO[id]=buf}).catch(()=>{VOP[id]=null})}}
-function sayLine(c,done,waited){if(AC&&!VO[c.id]&&VOP[c.id]&&!waited){let go=false;const t=setTimeout(()=>{if(!go){go=true;sayLine(c,done,true)}},5000);VOP[c.id].then(()=>{if(!go){go=true;clearTimeout(t);if(DLG.cur===c)sayLine(c,done,true)}});return}
- if(AC&&VO[c.id]){try{if(voSrc)try{voSrc.stop()}catch(e){}const s=AC.createBufferSource();s.buffer=VO[c.id];s.connect(VOB);let f=false;s.onended=()=>{if(!f){f=true;done()}};s.start();voSrc=s;return}catch(e){}}say(c[1],c[0],done)}
+function sayLine(c,done,waited){if(AC&&!VO[c.id]&&VOP[c.id]&&!waited){let go=false;const t=setTimeout(()=>{if(!go){go=true;sayLine(c,done,true)}},8000);VOP[c.id].then(()=>{if(!go){go=true;clearTimeout(t);if(DLG.cur===c)sayLine(c,done,true)}});return}
+ if(AC&&VO[c.id]){try{if(voSrc)try{voSrc.stop()}catch(e){}const s=AC.createBufferSource();s.buffer=VO[c.id];s.connect(VOB);let f=false;s.onended=()=>{if(!f){f=true;done()}};s.start();voSrc=s;return}catch(e){}}if(AC){setTimeout(done,Math.max(1800,(c[1]||'').length*62));return}say(c[1],c[0],done)}
 function say(text,who,done){
  if(!hasTTS){setTimeout(done,text.length*65);return}
  try{const u=new SpeechSynthesisUtterance(text);u.lang='en-US';const en=voices.filter(v=>/^en/i.test(v.lang));
@@ -5115,7 +5115,7 @@ function mwY(){return mouse.y/ZMc+cam.y+ZOY}
 // ---------- Bölüm 2 · mutfak bulmacası (yeni tasarım): kepenk sesi Yankıları kapının altına çeker, kepenk onları ezer; ödül içerideki iki el bombası
 {const C=CHAPTERS.ch2;if(C){const oTick=C.tick,oPop=C.populate,oRest=C.restore,D=C.D;
  const L=(who,en,tr,mood,id)=>{const l=[who,en,tr,mood];l.id=id;return l};
- if(D.mess0&&D.mess0[1])D.mess0[1]=L('albay',"The kitchen shutter is still on my grid. Work the panel. The noise will pull them right under it, and the shutter does the rest.","Mutfak kepengi hâlâ şebekemde. Paneli çalıştır. Ses onları tam kepengin altına çeker, gerisini kepenk halleder.",'determined','c2k_m1');
+ /* mess0[1]: Albay'ın orijinal seslendirilmiş repliği korunur (yeni tasarımla uyumlu) */
  D.trapK=[L('er',"Shutter got both of them. That's one way to clear a kitchen.","Kepenk ikisini birden ezdi. Mutfak temizlemenin bir yolu.",'smile','c2k_t0'),
   L('albay',"Check the kitchen, Lena. The quartermaster kept grenades in the cold store, not food.","Mutfağa bak, Lena. Levazımcı soğuk depoda yemek değil, el bombası saklardı.",'wry','c2k_t1')];
  D.lureK=[L('er',"That woke them. Come on... a little closer.","Bu onları uyandırdı. Hadi... biraz daha yaklaşın.",'determined','c2k_l0')];
