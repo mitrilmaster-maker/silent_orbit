@@ -1,0 +1,6 @@
+Silent Orbit - ana ekran sürümü
+
+Bu klasörün tamamı herhangi bir statik web barındırmaya (HTTPS) olduğu gibi yüklenir.
+iPhone/iPad: Safari'de adresi aç > Paylaş > Ana Ekrana Ekle.
+Simgeden açılınca Safari çubukları olmadan tam ekran açılır; ilk açılıştan sonra internetsiz de çalışır.
+Oyun güncellenince klasör yeniden yüklenir (sw.js sürüm adı otomatik değişir).
